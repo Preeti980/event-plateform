@@ -1,0 +1,394 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   1. CENTRALIZED THEME CONFIGURATION
+   Change colors here to rebrand the app.
+   ========================================= */
+
+:root {
+  /* Brand */
+  --ef-primary: #d97736;
+  --ef-primary-hover: #c46127;
+  --ef-primary-light: #fff1e5;
+  --ef-primary-foreground: #ffffff;
+
+  --ef-secondary: #78917d;
+  --ef-secondary-hover: #607965;
+  --ef-secondary-light: #eff5ef;
+  --ef-secondary-foreground: #ffffff;
+
+  /* Backgrounds */
+  --ef-background: #f3eee6;
+  --ef-surface: #fffdf8;
+  --ef-surface-raised: #ffffff;
+  --ef-surface-muted: #eee7dc;
+  --ef-sidebar: #30251f;
+  --ef-sidebar-hover: #403128;
+
+  /* Text */
+  --ef-text-primary: #30251f;
+  --ef-text-secondary: #796d63;
+  --ef-text-muted: #a3988d;
+  --ef-text-inverse: #ffffff;
+
+  /* Borders */
+  --ef-border: #e8dfd3;
+  --ef-border-strong: #d9cdbd;
+
+  /* Semantic states */
+  --ef-success: #64836a;
+  --ef-success-bg: #eff5ef;
+
+  --ef-warning: #c18a3b;
+  --ef-warning-bg: #fff6e7;
+
+  --ef-danger: #c65b50;
+  --ef-danger-bg: #fff0ee;
+
+  --ef-info: #6486a5;
+  --ef-info-bg: #edf4fa;
+
+  /* Typography */
+  --ef-font-family: "Inter", "Manrope", Arial, sans-serif;
+
+  /* Radius */
+  --ef-radius-sm: 8px;
+  --ef-radius-md: 14px;
+  --ef-radius-lg: 20px;
+  --ef-radius-xl: 26px;
+  --ef-radius-full: 9999px;
+
+  /* Shadows */
+  --ef-shadow-sm:
+    0 2px 5px rgba(48, 37, 31, 0.05),
+    0 1px 2px rgba(48, 37, 31, 0.04);
+
+  --ef-shadow-md:
+    0 5px 14px rgba(48, 37, 31, 0.07),
+    0 2px 4px rgba(48, 37, 31, 0.04);
+
+  --ef-shadow-lg:
+    0 12px 30px rgba(48, 37, 31, 0.09),
+    0 3px 8px rgba(48, 37, 31, 0.04);
+
+  --ef-shadow-inset:
+    inset 0 1px 3px rgba(48, 37, 31, 0.06);
+
+  /* Layout */
+  --ef-sidebar-width: 260px;
+  --ef-header-height: 72px;
+
+  /* Transitions */
+  --ef-transition: 180ms ease;
+}
+
+/* =========================================
+   2. TAILWIND THEME BRIDGE
+   ========================================= */
+
+@theme inline {
+  --color-primary: var(--ef-primary);
+  --color-primary-hover: var(--ef-primary-hover);
+  --color-primary-light: var(--ef-primary-light);
+
+  --color-secondary: var(--ef-secondary);
+  --color-secondary-hover: var(--ef-secondary-hover);
+  --color-secondary-light: var(--ef-secondary-light);
+
+  --color-background: var(--ef-background);
+  --color-surface: var(--ef-surface);
+  --color-surface-muted: var(--ef-surface-muted);
+
+  --color-foreground: var(--ef-text-primary);
+  --color-muted: var(--ef-text-muted);
+
+  --color-success: var(--ef-success);
+  --color-warning: var(--ef-warning);
+  --color-danger: var(--ef-danger);
+  --color-info: var(--ef-info);
+
+  --font-sans: var(--ef-font-family);
+}
+
+/* =========================================
+   3. BASE STYLES
+   ========================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: var(--ef-font-family);
+    background: var(--ef-background);
+    color: var(--ef-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--ef-primary-light);
+    color: var(--ef-text-primary);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ef-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================
+   4. REUSABLE COMPONENT CLASSES
+   ========================================= */
+
+@layer components {
+  /* Cards */
+
+  .ef-card {
+    background: var(--ef-surface);
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius-lg);
+    box-shadow: var(--ef-shadow-md);
+  }
+
+  .ef-card-raised {
+    background: var(--ef-surface-raised);
+    border: 1px solid var(--ef-border);
+    border-radius: var(--ef-radius-lg);
+    box-shadow: var(--ef-shadow-lg);
+  }
+
+  /* Buttons */
+
+  .ef-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--ef-radius-sm);
+    font-weight: 600;
+    transition: var(--ef-transition);
+  }
+
+  .ef-btn-primary {
+    color: var(--ef-primary-foreground);
+    background: var(--ef-primary);
+    border-color: var(--ef-primary-hover);
+    box-shadow: 0 3px 0 var(--ef-primary-hover);
+  }
+
+  .ef-btn-primary:hover {
+    background: var(--ef-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .ef-btn-secondary {
+    color: var(--ef-secondary-foreground);
+    background: var(--ef-secondary);
+    border-color: var(--ef-secondary-hover);
+  }
+
+  .ef-btn-secondary:hover {
+    background: var(--ef-secondary-hover);
+  }
+
+  .ef-btn-outline {
+    color: var(--ef-text-primary);
+    background: var(--ef-surface);
+    border-color: var(--ef-border-strong);
+    box-shadow: var(--ef-shadow-sm);
+  }
+
+  .ef-btn-outline:hover {
+    background: var(--ef-surface-muted);
+  }
+
+  .ef-btn-ghost {
+    color: var(--ef-text-secondary);
+    background: transparent;
+  }
+
+  .ef-btn-ghost:hover {
+    color: var(--ef-primary);
+    background: var(--ef-primary-light);
+  }
+
+  /* Inputs */
+
+  .ef-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    color: var(--ef-text-primary);
+    background: var(--ef-surface);
+    border: 1px solid var(--ef-border-strong);
+    border-radius: var(--ef-radius-sm);
+    box-shadow: var(--ef-shadow-inset);
+    transition: var(--ef-transition);
+  }
+
+  .ef-input::placeholder {
+    color: var(--ef-text-muted);
+  }
+
+  .ef-input:focus {
+    outline: none;
+    border-color: var(--ef-primary);
+    box-shadow: 0 0 0 3px var(--ef-primary-light);
+  }
+
+  /* Labels */
+
+  .ef-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ef-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Status badges */
+
+  .ef-badge-success {
+    color: var(--ef-success);
+    background: var(--ef-success-bg);
+  }
+
+  .ef-badge-warning {
+    color: var(--ef-warning);
+    background: var(--ef-warning-bg);
+  }
+
+  .ef-badge-danger {
+    color: var(--ef-danger);
+    background: var(--ef-danger-bg);
+  }
+
+  .ef-badge-info {
+    color: var(--ef-info);
+    background: var(--ef-info-bg);
+  }
+
+  .ef-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: var(--ef-radius-full);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Sidebar */
+
+  .ef-sidebar {
+    background: var(--ef-sidebar);
+    color: var(--ef-text-inverse);
+  }
+
+  .ef-sidebar-item {
+    color: rgba(255, 255, 255, 0.72);
+    border-radius: var(--ef-radius-sm);
+    transition: var(--ef-transition);
+  }
+
+  .ef-sidebar-item:hover,
+  .ef-sidebar-item.active {
+    color: var(--ef-text-inverse);
+    background: var(--ef-sidebar-hover);
+  }
+
+  /* Page headings */
+
+  .ef-page-title {
+    color: var(--ef-text-primary);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+  }
+
+  .ef-page-description {
+    color: var(--ef-text-secondary);
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   5. SCROLLBAR
+   ========================================= */
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ef-border-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--ef-border-strong);
+    border-radius: var(--ef-radius-full);
+  }
+}
+
+/* =========================================
+   6. ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
