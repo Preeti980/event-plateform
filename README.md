@@ -1,3 +1,7 @@
+### Login credentials
+ - email : 	rahul.verma.demo@gmail.com
+ - password : InnovateX@2027
+
 # EventFlow – Event Management & Registration Platform
 
 EventFlow is a web-based event management and registration platform that allows organizations to create and manage events, build customizable event landing pages, configure dynamic registration forms, manage ticket categories, and handle attendee registrations.
