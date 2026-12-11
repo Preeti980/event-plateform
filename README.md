@@ -412,5 +412,32 @@ The implementation focuses on organization authentication, event management, a c
 
 **Project:** EventFlow – Event Management & Registration Platform
 
+## 🌐 Access Public Event Landing Page
+
+Visitors can access published event landing pages directly through their public URLs without creating an account or logging in.
+
+### Digital Marketing Masterclass 2027
+
+**Public Landing Page:**
+
+https://event-plateform-nine.vercel.app/event/6b1bcd115a6c8b730f163748
+
+### How to Access
+
+1. Open the public landing page URL in any web browser.
+2. No organization login is required to view the published event.
+3. Browse the event description, agenda, speakers, and other event information.
+4. Click the **Register Now** button to access the attendee registration form.
+5. Complete and submit the registration form to register for the event.
+
+### Public Event URL Structure
+
+```text
+https://event-plateform-nine.vercel.app/event/<EVENT_ID>
+```
+
+Replace `<EVENT_ID>` with the corresponding event ID to access another published event.
+
+**Note:** The event must be published, with its landing page and registration form configured, and an active ticket category available for registration.
 ---
 
